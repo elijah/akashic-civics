@@ -1,0 +1,6 @@
+apiVersion: v2
+name: api-gateway
+description: Kong API gateway with rate limiting, JWT/OAuth2/OIDC auth, schema validation
+type: application
+version: 0.1.0
+appVersion: "3.6"

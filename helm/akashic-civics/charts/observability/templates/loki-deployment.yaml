@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "akashic-civics.observability.loki.fullname" . }}
+  labels:
+    {{- include "akashic-civics.observability.loki.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.loki.enabled | default 1 }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: loki
+  template:
+    metadata:
+      labels:
+        {{- include "akashic-civics.observability.loki.labels" . | nindent 8 }}
+    spec:
+      containers:
+        - name: loki
+          image: grafana/loki:latest
+          args:
+            - "-config.file=/etc/loki/local-config.yaml"
+          ports:
+            - containerPort: 3100
+          volumeMounts:
+            - name: config
+              mountPath: /etc/loki
+      volumes:
+        - name: config
+          configMap:
+            name: {{ include "akashic-civics.observability.loki.configmap.fullname" . }}

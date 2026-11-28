@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "akashic-civics.statistical.fullname" . }}
+  labels:
+    {{- include "akashic-civics.statistical.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "akashic-civics.statistical.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "akashic-civics.statistical.selectorLabels" . | nindent 8 }}
+    spec:
+      containers:
+        - name: analyzer
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          command: ["node", "src/statistical/logistic_regression.ts"]
+          envFrom:
+            - secretRef:
+                name: akashic-civics-secrets
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          ports:
+            - containerPort: 9090
+              name: metrics

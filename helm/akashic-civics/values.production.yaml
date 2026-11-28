@@ -1,0 +1,26 @@
+global:
+  namespace: production
+  domain: civics.example.com
+
+app:
+  replicaCount: 3
+  resources:
+    limits:
+      cpu: 1
+      memory: 1Gi
+    requests:
+      cpu: 200m
+      memory: 256Mi
+
+observability:
+  prometheus:
+    enabled: true
+    retention: 90d
+  grafana:
+    adminPassword: "{{ .Secret.grafanaAdminPassword }}"
+
+security:
+  mtls:
+    enabled: true
+  audit:
+    storageClass: aws-ebs-csi

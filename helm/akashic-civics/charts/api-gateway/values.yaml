@@ -1,0 +1,12 @@
+enabled: true
+image:
+  repository: kong
+  tag: "3.6"
+jwt:
+  issuer: https://auth.akashic-civics.example.com
+rateLimit:
+  defaultLimit: 100
+  defaultPeriod: 60
+routes:
+  dashboard: /dashboard/*
+  api: /api/*

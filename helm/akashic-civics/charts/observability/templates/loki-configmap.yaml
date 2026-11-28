@@ -1,0 +1,74 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "akashic-civics.observability.loki.configmap.fullname" . }}
+  labels:
+    {{- include "akashic-civics.observability.loki.labels" . | nindent 4 }}
+data:
+  local-config.yaml: |
+    [structuring]
+    chunk_target_size = 1048576
+    chunk_idle_period = 30s
+    chunk_target_retention_size = 256MiB
+    chunk_retention_period = 1000h
+
+    [storage]
+    filesystem:
+      chunks_directory: /loki/chunks
+      chunk_files_per_directory = 4096
+      chunk_index_path = /loki/chunks-index
+      chunk_index_segment_size = 1048576
+      retention_period = 168h
+      max_file_size = 1048576
+      max_ingestion_rate = 256MiB/s
+
+    compactor:
+      working_directory: /loki/ingester
+      shared_directory: /loki/ingester
+      num_layers = 1
+      objstore_config_file = /etc/loki/objectstore.yaml
+      quit_on_failure = true
+      mode = push
+
+    [ingester]
+    lifecycler:
+      num_points_per_process = 1000
+      num_points_per_bucket = 500
+      objstore_config_file = /etc/loki/ingester.yaml
+      objstore_config_file_refresh_interval = 1m
+      state_dir = /loki/ingester
+      shared_files_dir = /loki/ingester
+      max_concurrency = 500
+      max_ingester_writes_per_second = 200000
+      max_ingester_reads_per_second = 200000
+      max_ingester_listen_port = 9090
+
+    [ingester]
+    lifecycler:
+      num_points_per_process = 1000
+      num_points_per_bucket = 500
+      objstore_config_file = /etc/loki/ingester.yaml
+      objstore_config_file_refresh_interval = 1m
+      state_dir = /loki/ingester
+      shared_files_dir = /loki/ingester
+      max_concurrency = 500
+      max_ingester_writes_per_second = 200000
+      max_ingester_reads_per_second = 200000
+      max_ingester_listen_port = 9090
+      max_ingester_listen_port = 9090
+      max_ingester_listen_port = 9090
+
+    [storage]
+    filesystem:
+      chunks_directory: /loki/chunks
+      chunk_files_per_directory = 4096
+      chunk_index_path = /loki/chunks-index
+      chunk_index_segment_size = 1048576
+      chunk_index_segment_size = 1048576
+      chunk_max_retention = 168h
+      max_file_size = 1048576
+      max_ingestion_rate = 256MiB/s
+      chunk_target_size = 1048576
+      chunk_idle_period = 30s
+      chunk_target_retention_size = 256MiB
+      chunk_retention_period = 1000h

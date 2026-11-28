@@ -1,0 +1,10 @@
+mtls:
+  enabled: true
+sealedSecrets:
+  enabled: true
+audit:
+  enabled: true
+  storageClass: immutable
+grafana:
+  adminUser: admin
+  adminPassword: ""

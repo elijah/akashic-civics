@@ -1,0 +1,58 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "akashic-civics.observability.grafana.configmap.fullname" . }}
+  labels:
+    {{- include "akashic-civics.observability.grafana.labels" . | nindent 4 }}
+data:
+  datasources.yaml: |
+    apiVersion: 1
+    datasources:
+      - name: Prometheus
+        type: prometheus
+        url: http://{{ include "akashic-civics.observability.prometheus.fullname" . }}:9090
+        access: proxy
+        isDefault: true
+      - name: Loki
+        type: loki
+        url: http://{{ include "akashic-civics.observability.loki.fullname" . }}:3100
+        access: proxy
+
+  dashboards.yaml: |
+    apiVersion: 1
+    providers:
+      - name: 'Akashic Dashboards'
+        orgId: 1
+        folder: 'Akashic'
+        type: file
+        disableDeletion: false
+        updateIntervalSeconds: 10
+        allowUiUpdates: true
+        options:
+          path: /var/lib/grafana/dashboards
+
+  disparity-heatmap.json: |
+    {
+      "dashboard": {
+        "title": "Disparity Heatmap",
+        "tags": ["akashic", "disparity"],
+        "timezone": "browser",
+        "panels": [
+          {
+            "id": 1,
+            "title": "Conviction Rate Disparity by Jurisdiction",
+            "type": "heatmap",
+            "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8},
+            "targets": [
+              {
+                "expr": "akashic_disparity_gap_total{metric=\"conviction_rate\"}",
+                "format": "heatmap"
+              }
+            ]
+          }
+        ],
+        "time": {"from": "now-24h", "to": "now"},
+        "refresh": "30s"
+      },
+      "overwrite": true
+    }

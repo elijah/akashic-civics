@@ -36,3 +36,57 @@ jobs:
         run: npx stryker run --coverage-analysis perTest
         continue-on-error: true
         timeout-minutes: 30
+
+  helm-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Helm
+        uses: azure/setup-helm@v4
+        with:
+          version: v3.14.0
+      
+      - name: Lint umbrella chart
+        run: helm lint ./helm/akashic-civics
+      
+      - name: Template umbrella chart (dry-run)
+        run: helm template test-release ./helm/akashic-civics --dry-run
+
+  trivy-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Build Docker images for scanning
+        run: |
+          docker build -t akashic-civics-dashboard:test -f Dockerfile.dashboard .
+          docker build -t akashic-civics-r-bridge:test -f Dockerfile.r-bridge .
+          docker build -t akashic-civics-statistical:test -f Dockerfile.statistical .
+      
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: 'akashic-civics-dashboard:test'
+          format: 'table'
+          exit-code: '1'
+          ignore-unfixed: true
+          severity: 'CRITICAL,HIGH'
+      
+      - name: Run Trivy on r-bridge image
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: 'akashic-civics-r-bridge:test'
+          format: 'table'
+          exit-code: '1'
+          ignore-unfixed: true
+          severity: 'CRITICAL,HIGH'
+      
+      - name: Run Trivy on statistical image
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: 'akashic-civics-statistical:test'
+          format: 'table'
+          exit-code: '1'
+          ignore-unfixed: true
+          severity: 'CRITICAL,HIGH'

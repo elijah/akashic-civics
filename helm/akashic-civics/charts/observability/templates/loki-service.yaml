@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "akashic-civics.observability.loki.fullname" . }}
+  labels:
+    {{- include "akashic-civics.observability.loki.labels" . | nindent 4 }}
+spec:
+  type: ClusterIP
+  ports:
+    - port: 3100
+      targetPort: 3100
+      protocol: TCP
+      name: http
+  selector:
+    app.kubernetes.io/name: loki

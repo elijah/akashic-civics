@@ -1,0 +1,14 @@
+prometheus:
+  enabled: true
+  retention: 30d
+loki:
+  enabled: true
+grafana:
+  enabled: true
+  adminPassword: ""
+jaeger:
+  enabled: true
+alertmanager:
+  enabled: true
+  receivers:
+    default: default-receiver

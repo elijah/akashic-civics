@@ -1,0 +1,35 @@
+apiVersion: v2
+name: akashic-civics
+description: Umbrella chart for Akashic Civics deployment with observability and API gateway
+type: application
+version: 0.1.0
+appVersion: "1.17.0"
+dependencies:
+  - name: app
+    version: 0.1.0
+    repository: "file://charts/app"
+    condition: app.enabled
+  - name: r-interface
+    version: 0.1.0
+    repository: "file://charts/r-interface"
+    condition: rInterface.enabled
+  - name: statistical
+    version: 0.1.0
+    repository: "file://charts/statistical"
+    condition: statistical.enabled
+  - name: reporting
+    version: 0.1.0
+    repository: "file://charts/reporting"
+    condition: reporting.enabled
+  - name: observability
+    version: 0.1.0
+    repository: "file://charts/observability"
+    condition: observability.enabled
+  - name: api-gateway
+    version: 0.1.0
+    repository: "file://charts/api-gateway"
+    condition: apiGateway.enabled
+  - name: security
+    version: 0.1.0
+    repository: "file://charts/security"
+    condition: security.enabled

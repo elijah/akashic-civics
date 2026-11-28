@@ -1,0 +1,58 @@
+name: Deploy
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Deployment environment'
+        required: true
+        default: 'staging'
+        type: choice
+        options:
+          - staging
+          - production
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ github.event.inputs.environment || 'staging' }}
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Helm
+        uses: azure/setup-helm@v4
+        with:
+          version: v3.14.0
+      
+      - name: Setup kubectl
+        uses: azure/k8s-set-context@v3
+        with:
+          kubeconfig: ${{ secrets.KUBECONFIG }}
+      
+      - name: Set values file
+        id: values
+        run: |
+          if [ "${{ github.event.inputs.environment }}" = "production" ]; then
+            echo "values_file=helm/akashic-civics/values.production.yaml" >> $GITHUB_OUTPUT
+          else
+            echo "values_file=helm/akashic-civics/values.staging.yaml" >> $GITHUB_OUTPUT
+          fi
+      
+      - name: Helm upgrade --install
+        run: |
+          helm upgrade --install akashic-civics ./helm/akashic-civics \
+            --namespace akashic-civics \
+            --create-namespace \
+            --values ${{ steps.values.outputs.values_file }} \
+            --wait \
+            --timeout 10m
+      
+      - name: Verify deployment
+        run: |
+          kubectl rollout status deployment/akashic-dashboard -n akashic-civics --timeout=5m
+          kubectl rollout status deployment/akashic-r-interface -n akashic-civics --timeout=5m
+          kubectl rollout status deployment/akashic-statistical -n akashic-civics --timeout=5m
+          kubectl get pods -n akashic-civics

@@ -1,0 +1,8 @@
+replicaCount: 2
+image:
+  repository: ghcr.io/akashic/civics-r-bridge
+  tag: "1.17.0"
+rScriptPath: /usr/bin/Rscript
+cores: 4
+useParallel: true
+cors: false

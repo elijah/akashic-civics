@@ -1,0 +1,9 @@
+replicaCount: 2
+image:
+  repository: ghcr.io/akashic/civics-statistical
+  tag: "1.17.0"
+analysisPackages:
+  - logistic_regression
+  - survival_analysis
+  - causal_inference
+  - bayesian_analysis

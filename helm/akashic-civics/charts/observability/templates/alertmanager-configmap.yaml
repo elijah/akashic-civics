@@ -1,0 +1,63 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "akashic-civics.observability.alertmanager.configmap.fullname" . }}
+  labels:
+    {{- include "akashic-civics.observability.alertmanager.labels" . | nindent 4 }}
+data:
+  alertmanager.yml: |
+    global:
+      resolve_timeout: 5m
+      scrape_interval: 30s
+
+    route:
+      receiver: 'default-receiver'
+      group_wait: 10s
+      group_interval: 1h
+      repeat_interval: 1h
+
+    receivers:
+      - name: 'default-receiver'
+        match_destination: '{{ .Values.alertmanager.receivers.default }}'
+        routes:
+          - match:
+              alertrule_filters:
+                - alertrule_expression: "up{job='prometheus'}"
+                - severity: "critical"
+            receiver: 'pagerduty'
+            continue: true
+            group_wait: 10s
+            groups:
+              - name: 'Prometheus critical alerts'
+                group_wait_until: 3m
+                group_interval: 5m
+                repeat_interval: 1h
+                receiver: 'default-receiver'
+
+      - name: 'default-receiver'
+        match_destination: '{{ .Values.alertmanager.receivers.default }}'
+        routes:
+          - match:
+              alertrule_filters:
+                - alertrule_expression: "rate(akashic_disparity_gap_total[5m]) > 0.1"
+                - severity: "warning"
+            receiver: 'slack-notification'
+            continue: true
+            group_wait: 10s
+            groups:
+              - name: 'Disparity gap warning'
+                group_wait_until: 15m
+                group_interval: 5m
+                repeat_interval: 1h
+                receiver: 'default-receiver'
+
+    routing:
+      receiver: 'default-receiver'
+      routes:
+        - match:
+            alertrule_filters:
+              - alertname: "high-missing-rate"
+            receiver: 'slack-notification'
+        - match:
+            alertname: "service-down"
+            receiver: 'pagerduty'

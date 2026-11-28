@@ -1,0 +1,6 @@
+apiVersion: v2
+name: reporting
+description: Reporting and export services for Akashic Civics
+type: application
+version: 0.1.0
+appVersion: "1.17.0"

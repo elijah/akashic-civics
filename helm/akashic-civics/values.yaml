@@ -1,0 +1,91 @@
+global:
+  imagePullSecrets: []
+  namespace: akashic-civics
+  domain: akashic-civics.example.com
+
+app:
+  enabled: true
+  replicaCount: 2
+  image:
+    repository: ghcr.io/akashic/civics-dashboard
+    tag: "1.17.0"
+  service:
+    type: ClusterIP
+    port: 8080
+  metricsPort: 9090
+  resources:
+    limits:
+      cpu: 500m
+      memory: 512Mi
+    requests:
+      cpu: 100m
+      memory: 128Mi
+
+rInterface:
+  enabled: true
+  replicaCount: 2
+  image:
+    repository: ghcr.io/akashic/civics-r-bridge
+    tag: "1.17.0"
+  rScriptPath: /usr/bin/Rscript
+  cores: 4
+  useParallel: true
+  cors: false
+
+statistical:
+  enabled: true
+  replicaCount: 2
+  image:
+    repository: ghcr.io/akashic/civics-statistical
+    tag: "1.17.0"
+  analysisPackages:
+    - logistic_regression
+    - survival_analysis
+    - causal_inference
+    - bayesian_analysis
+
+reporting:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: ghcr.io/akashic/civics-reporting
+    tag: "1.17.0"
+
+observability:
+  enabled: true
+  prometheus:
+    enabled: true
+    retention: 30d
+  loki:
+    enabled: true
+  grafana:
+    enabled: true
+    adminPassword: ""
+  jaeger:
+    enabled: true
+  alertmanager:
+    enabled: true
+
+apiGateway:
+  enabled: true
+  image:
+    repository: kong
+    tag: "3.6"
+  jwt:
+    issuer: https://auth.akashic-civics.example.com
+  rateLimit:
+    defaultLimit: 100
+    defaultPeriod: 60
+  routes:
+    dashboard: /dashboard/*
+    api: /api/*
+
+security:
+  enabled: true
+  mtls:
+    enabled: true
+  sealedSecrets:
+    enabled: true
+  audit:
+    enabled: true
+    storageClass: immutable

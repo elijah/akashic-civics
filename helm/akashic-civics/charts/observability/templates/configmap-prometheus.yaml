@@ -1,0 +1,44 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "akashic-civics.observability.prometheus.configmap.fullname" . }}
+  labels:
+    {{- include "akashic-civics.observability.prometheus.labels" . | nindent 4 }}
+data:
+  prometheus.yml: |
+    global:
+      scrape_interval: 15s
+      evaluation_interval: 15s
+      external_labels:
+        monitor: akashic-civics
+
+    scrape_configs:
+      - job_name: 'akashic-dashboard'
+        static_configs:
+          - targets: ['akashic-dashboard:8080']
+        metrics_path: /metrics
+        relabel_configs:
+          - source_labels: [__address__]
+            target_label: __param_target
+          - source_labels: [__address__]
+            target_label: interval
+          - source_labels: [__address__]
+            target_label: scrape_interval
+
+      - job_name: 'akashic-r-interface'
+        static_configs:
+          - targets: ['akashic-r-interface:8080']
+        metrics_path: /metrics
+        relabel_configs:
+          - source_labels: [__address__]
+            target_label: __param_target
+          - source_labels: [__address__]
+            target_label: interval
+
+      - job_name: 'akashic-statistical'
+        static_configs:
+          - targets: ['akashic-statistical:9090']
+        metrics_path: /metrics
+        relabel_configs:
+          - source_labels: [__address__]
+            target_label: __param_target
