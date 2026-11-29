@@ -73,9 +73,14 @@ apiGateway:
     tag: "3.6"
   jwt:
     issuer: https://auth.akashic-civics.example.com
+  oidc:
+    issuer: https://auth.akashic-civics.example.com/.well-known/openid-configuration
+    clientId: akashic-civics-client
   rateLimit:
     defaultLimit: 100
     defaultPeriod: 60
+  schemaValidation:
+    enabled: true
   routes:
     dashboard: /dashboard/*
     api: /api/*
@@ -89,3 +94,5 @@ security:
   audit:
     enabled: true
     storageClass: immutable
+certManager:
+  enabled: true

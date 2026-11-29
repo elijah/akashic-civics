@@ -33,3 +33,7 @@ dependencies:
     version: 0.1.0
     repository: "file://charts/security"
     condition: security.enabled
+  - name: cert-manager
+    version: 0.1.0
+    repository: "file://charts/cert-manager"
+    condition: certManager.enabled

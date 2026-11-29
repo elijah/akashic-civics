@@ -1,0 +1,17 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: {{ include "akashic-civics.cert-manager.fullname" . }}-ingress
+  labels:
+    {{- include "akashic-civics.cert-manager.labels" . | nindent 4 }}
+spec:
+  secretName: {{ include "akashic-civics.cert-manager.fullname" . | trunc 63 | trimSuffix "-" }}-tls
+  issuerRef:
+    name: {{ include "akashic-civics.cert-manager.fullname" . | trunc 63 | trimSuffix "-" }}-letsencrypt
+    kind: ClusterIssuer
+  subject:
+    organizations: ["Akashic Civics"]
+  dnsNames:
+    - {{ .Values.global.domain }}
+    - www.{{ .Values.global.domain }}
+  sanEmail: admin@{{ .Values.global.domain }}

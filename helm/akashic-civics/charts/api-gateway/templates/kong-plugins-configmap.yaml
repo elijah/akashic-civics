@@ -9,4 +9,6 @@ data:
     plugins = bundled
     rate_limiting = on
     jwt = on
+    schema = on
+    oidc = on
     plugin_server_names = []

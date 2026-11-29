@@ -1,0 +1,19 @@
+prometheus:
+  enabled: false
+loki:
+  enabled: false
+grafana:
+  enabled: false
+jaeger:
+  enabled: false
+alertmanager:
+  enabled: false
+
+cert-manager:
+  enabled: true
+issuer: "https://letsencrypt.github.io/ca/certificates"
+clusterIssuer: ""
+certificate:
+  enabled: true
+  secretName: "akashic-civics-secrets"
+  issuer: "https://letsencrypt.github.io/ca/certificates"

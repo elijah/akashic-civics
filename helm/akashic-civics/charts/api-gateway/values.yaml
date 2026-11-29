@@ -4,9 +4,15 @@ image:
   tag: "3.6"
 jwt:
   issuer: https://auth.akashic-civics.example.com
+oidc:
+  issuer: https://auth.akashic-civics.example.com/.well-known/openid-configuration
+  clientId: akashic-civics-client
+  clientSecretRef: akashic-civics-secrets
 rateLimit:
   defaultLimit: 100
   defaultPeriod: 60
+schemaValidation:
+  enabled: true
 routes:
   dashboard: /dashboard/*
   api: /api/*

@@ -1,0 +1,27 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: {{ include "akashic-civics.cert-manager.fullname" . }}-services
+  labels:
+    {{- include "akashic-civics.cert-manager.labels" . | nindent 4 }}
+spec:
+  secretName: {{ include "akashic-civics.cert-manager.fullname" . | trunc 63 | trimSuffix "-" }}-mtls
+  issuerRef:
+    name: {{ include "akashic-civics.cert-manager.fullname" . | trunc 63 | trimSuffix "-" }}-letsencrypt
+    kind: ClusterIssuer
+  subject:
+    organizations: ["Akashic Civics"]
+  dnsNames:
+    - {{ .Values.domain }}
+    - "*.{{ .Values.domain }}"
+    - api-gateway.{{ .Values.domain }}
+    - app.{{ .Values.domain }}
+    - r-interface.{{ .Values.domain }}
+    - statistical.{{ .Values.domain }}
+    - reporting.{{ .Values.domain }}
+    - prometheus.{{ .Values.domain }}
+    - loki.{{ .Values.domain }}
+    - grafana.{{ .Values.domain }}
+    - jaeger.{{ .Values.domain }}
+    - alertmanager.{{ .Values.domain }}
+  sanEmail: admin@{{ .Values.domain }}
