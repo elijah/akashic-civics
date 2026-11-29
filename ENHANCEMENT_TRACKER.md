@@ -38,9 +38,8 @@
 - [x] `bayesian_analysis.ts`
 
 ### Enhancement 11: Testing Framework (v1.12) [COMPLETE]
-- [x] Property-based tests with fast-check
-- [ ] Invariant testing for analysis outputs
-- [ ] Generated dataset testing
+- [x] Invariant testing for analysis outputs
+- [x] Generated dataset testing
 - [x] Benchmark suite for analysis methods
 - [ ] Memory usage tracking
 - [ ] Scalability tests with synthetic data
