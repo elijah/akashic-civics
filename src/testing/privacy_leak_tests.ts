@@ -7,14 +7,14 @@
 
 import * as fc from 'fast-check';
 import {
-  computeDescriptiveStats,
-  runOLS,
+  computeDescriptiveStatistics,
+  runOLSRegression,
   runTTest,
 } from '../statistical/statistical_analysis';
 
 /** Test suite: Privacy Leak Detection */
 describe('Privacy Leak Detection', () => {
-  test('computeDescriptiveStats output does not contain individual case_ids', () => {
+  test('computeDescriptiveStatistics output does not contain individual case_ids', () => {
     fc.assert(
       fc.property(fc.array(fc.string({ minLength: 1, maxLength: 30 }), { minLength: 1, maxLength: 20 }), (caseIds) => {
         const cases = caseIds.map((id, i) => ({
@@ -27,7 +27,7 @@ describe('Privacy Leak Detection', () => {
           missing_fields: [],
         }));
         
-        const stats = computeDescriptiveStats(cases);
+        const stats = computeDescriptiveStatistics(cases);
         
         // Stats should not contain any case_id strings
         const statsJson = JSON.stringify(stats);
@@ -38,7 +38,7 @@ describe('Privacy Leak Detection', () => {
     );
   });
 
-  test('computeDescriptiveStats output does not contain raw sentence_months values', () => {
+  test('computeDescriptiveStatistics output does not contain raw sentence_months values', () => {
     fc.assert(
       fc.property(
         fc.array(fc.integer({ min: 1, max: 999999 }), { minLength: 1, maxLength: 20 }),
@@ -53,7 +53,7 @@ describe('Privacy Leak Detection', () => {
             missing_fields: [],
           }));
           
-          const stats = computeDescriptiveStats(cases);
+          const stats = computeDescriptiveStatistics(cases);
           
           // Raw sentence_months values should NOT appear as-is in the output
           const statsJson = JSON.stringify(stats);
@@ -104,7 +104,7 @@ describe('Privacy Leak Detection', () => {
             missing_fields: [],
           }];
           
-          const result = runOLS(cases, ['race_ethnicity']);
+          const result = runOLSRegression(cases, ['race_ethnicity']);
           
           // Coefficients should be finite numbers, not raw data
           expect(result.coefficients.race_ethnicity).toBeDefined();
@@ -130,7 +130,7 @@ describe('Privacy Leak Detection', () => {
             missing_fields: [],
           }));
           
-          const stats = computeDescriptiveStats(cases);
+          const stats = computeDescriptiveStatistics(cases);
           
           // Output should be aggregated, not raw records
           expect(stats).toBeDefined();

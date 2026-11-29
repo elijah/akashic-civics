@@ -7,8 +7,8 @@
 
 import * as fc from 'fast-check';
 import {
-  computeDescriptiveStats,
-  runOLS,
+  computeDescriptiveStatistics,
+  runOLSRegression,
   runTTest,
 } from '../statistical/statistical_analysis';
 
@@ -30,11 +30,11 @@ describe('Scalability Tests', () => {
 
     // Small dataset
     const small = baseCases.slice(0, 10);
-    const statsSmall = computeDescriptiveStats(small);
+    const statsSmall = computeDescriptiveStatistics(small);
     
     // Large dataset
     const large = baseCases.slice(0, 5000);
-    const statsLarge = computeDescriptiveStats(large);
+    const statsLarge = computeDescriptiveStatistics(large);
     
     expect(statsSmall.case_count).toBe(10);
     expect(statsLarge.case_count).toBe(5000);
@@ -59,15 +59,15 @@ describe('Scalability Tests', () => {
 
     // Small
     const small = baseCases.slice(0, 50);
-    const resultSmall = runOLS(small, ['race_ethnicity']);
+    const resultSmall = runOLSRegression(small, ['race_ethnicity']);
     
     // Medium
     const medium = baseCases.slice(0, 200);
-    const resultMedium = runOLS(medium, ['race_ethnicity']);
+    const resultMedium = runOLSRegression(medium, ['race_ethnicity']);
     
     // Large
     const large = baseCases.slice(0, 2000);
-    const resultLarge = runOLS(large, ['race_ethnicity']);
+    const resultLarge = runOLSRegression(large, ['race_ethnicity']);
     
     expect(resultSmall.coefficients.race_ethnicity).toBeDefined();
     expect(resultMedium.coefficients.race_ethnicity).toBeDefined();

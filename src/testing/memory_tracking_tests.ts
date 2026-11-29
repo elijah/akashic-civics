@@ -7,8 +7,8 @@
 
 import * as fc from 'fast-check';
 import {
-  computeDescriptiveStats,
-  runOLS,
+  computeDescriptiveStatistics,
+  runOLSRegression,
   runTTest,
 } from '../statistical/statistical_analysis';
 
@@ -27,7 +27,7 @@ describe('Memory Usage Tracking', () => {
         }));
         
         const before = process.memoryUsage().heapUsed;
-        const stats = computeDescriptiveStats(cases);
+        const stats = computeDescriptiveStatistics(cases);
         const after = process.memoryUsage().heapUsed;
         
         const diff = after - before;
@@ -51,7 +51,7 @@ describe('Memory Usage Tracking', () => {
         }));
         
         const before = process.memoryUsage().heapUsed;
-        const result = runOLS(cases as any, ['race_ethnicity']);
+        const result = runOLSRegression(cases as any, ['race_ethnicity']);
         const after = process.memoryUsage().heapUsed;
         
         const diff = after - before;

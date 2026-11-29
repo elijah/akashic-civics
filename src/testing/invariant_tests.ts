@@ -8,13 +8,11 @@
 
 import * as fc from 'fast-check';
 import {
-  computeDescriptiveStats,
-  runOLS,
-  calcEffectSize,
-  calcOddsRatio,
-  zTest,
-  runChiSquareTest,
-  runTTest,
+  computeDescriptiveStatistics,
+  runOLSRegression,
+  performTwoProportionZTest,
+  calculateEffectSize,
+  calculateOddsRatio,
 } from '../statistical/statistical_analysis';
 
 /** Generators for test data */

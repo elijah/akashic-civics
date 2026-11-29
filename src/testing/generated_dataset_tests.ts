@@ -7,8 +7,8 @@
 
 import * as fc from 'fast-check';
 import {
-  computeDescriptiveStats,
-  runOLS,
+  computeDescriptiveStatistics,
+  runOLSRegression,
   runTTest,
   runChiSquareTest,
   runChiSquareTestByCategory,
@@ -35,7 +35,7 @@ describe('Generated Dataset Testing', () => {
 
   test('generate_synthetic_dataset_produces_realistic_stats', () => {
     const cases = fc.sample(fc.array(idGenerator, 1000), 1000);
-    const stats = computeDescriptiveStats(cases);
+    const stats = computeDescriptiveStatistics(cases);
     
     expect(stats).toBeDefined();
     expect(stats.case_count).toBe(1000);
@@ -56,7 +56,7 @@ describe('Generated Dataset Testing', () => {
       1000
     );
     
-    const stats = computeDescriptiveStats(cases);
+    const stats = computeDescriptiveStatistics(cases);
     expect(stats).toBeDefined();
     expect(stats.case_count).toBe(1000);
   });
@@ -64,16 +64,16 @@ describe('Generated Dataset Testing', () => {
 
 /** Test suite: Input Validation Testing */
 describe('Input Validation Testing', () => {
-  test('computeDescriptiveStats rejects null input', () => {
-    expect(() => computeDescriptiveStats(null as any)).not.toThrow();
+  test('computeDescriptiveStatistics rejects null input', () => {
+    expect(() => computeDescriptiveStatistics(null as any)).not.toThrow();
   });
 
-  test('computeDescriptiveStats rejects undefined input', () => {
-    expect(() => computeDescriptiveStats(undefined as any)).not.toThrow();
+  test('computeDescriptiveStatistics rejects undefined input', () => {
+    expect(() => computeDescriptiveStatistics(undefined as any)).not.toThrow();
   });
 
-  test('computeDescriptiveStats accepts empty array', () => {
-    const result = computeDescriptiveStats([]);
+  test('computeDescriptiveStatistics accepts empty array', () => {
+    const result = computeDescriptiveStatistics([]);
     expect(result).toBeDefined();
     expect(result.case_count).toBe(0);
   });
